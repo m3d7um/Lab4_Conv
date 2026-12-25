@@ -66,20 +66,13 @@ jobs:
           --framework net10.0-windows10.0.19041.0
           --no-restore
           -p:RuntimeIdentifierOverride=win-x64
+          -p:UseMonoRuntime=false
+          -p:WindowsPackageType=None
           -p:SelfContained=true
           -p:UseMonoRuntime=false
           -p:WindowsPackageType=None
           -p:WindowsAppSDKSelfContained=true
           --output ./artifacts/Windows
-
-      - name: Publish API beside the application
-        run: >-
-          dotnet publish CurrencyConverter.Api/CurrencyConverter.Api.csproj
-          --configuration Release
-          --runtime win-x64
-          --self-contained true
-          -p:UseAppHost=true
-          --output ./artifacts/Windows/Api
 
       - name: Add instructions and create archive
         shell: pwsh
