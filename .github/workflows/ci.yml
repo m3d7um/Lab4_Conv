@@ -36,16 +36,18 @@ jobs:
       - name: Build Android application
         run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-android --no-restore
 
-      # Windows MAUI needs its own RID-specific restore. Keep the same properties
-      # in restore, build, and publish so project.assets.json contains win-x64.
+      # Restore Windows RID assets without overriding TargetFramework globally.
+      # A global TargetFramework property is inherited by ProjectReference projects
+      # and breaks CurrencyConverter.Core, whose target is net10.0.
       - name: Restore Windows x64 runtime dependencies
         run: >-
           dotnet restore CurrencyConverter.App/CurrencyConverter.App.csproj
-          -p:TargetFramework=net10.0-windows10.0.19041.0
+          --force
           -p:Configuration=Release
           -p:RuntimeIdentifierOverride=win-x64
           -p:SelfContained=true
           -p:UseMonoRuntime=false
+          -p:WindowsPackageType=None
           -p:WindowsAppSDKSelfContained=true
 
       - name: Build Windows application
@@ -57,6 +59,7 @@ jobs:
           -p:RuntimeIdentifierOverride=win-x64
           -p:SelfContained=true
           -p:UseMonoRuntime=false
+          -p:WindowsPackageType=None
           -p:WindowsAppSDKSelfContained=true
 
       - name: Publish Windows application
@@ -66,8 +69,6 @@ jobs:
           --framework net10.0-windows10.0.19041.0
           --no-restore
           -p:RuntimeIdentifierOverride=win-x64
-          -p:UseMonoRuntime=false
-          -p:WindowsPackageType=None
           -p:SelfContained=true
           -p:UseMonoRuntime=false
           -p:WindowsPackageType=None
