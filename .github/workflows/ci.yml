@@ -33,12 +33,20 @@ jobs:
       - name: Build Android application
         run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-android --no-restore
 
+      - name: Restore Windows runtime pack
+        run: >
+          dotnet restore CurrencyConverter.App/CurrencyConverter.App.csproj
+          -p:TargetFramework=net10.0-windows10.0.19041.0
+          -p:RuntimeIdentifierOverride=win-x64
+          -p:UseMonoRuntime=false
+      
       - name: Build Windows application
         run: >
           dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
           --framework net10.0-windows10.0.19041.0
           --no-restore
+          -p:RuntimeIdentifierOverride=win-x64
           -p:UseMonoRuntime=false
 
       - name: Publish Windows application
