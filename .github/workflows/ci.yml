@@ -13,18 +13,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install .NET 10
+      - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
+      - name: Verify selected .NET SDK
+        run: dotnet --info
+
       - name: Install .NET MAUI workload
         run: dotnet workload install maui
 
-      - name: Restore
+      - name: Restore solution dependencies
         run: dotnet restore CurrencyConverter.sln
 
-      - name: Run ViewModel and API service unit tests
+      - name: Run unit tests
         run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --configuration Release --no-restore
 
       - name: Build API server
@@ -33,17 +36,39 @@ jobs:
       - name: Build Android application
         run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-android --no-restore
 
+      # Windows MAUI needs its own RID-specific restore. Keep the same properties
+      # in restore, build, and publish so project.assets.json contains win-x64.
+      - name: Restore Windows x64 runtime dependencies
+        run: >-
+          dotnet restore CurrencyConverter.App/CurrencyConverter.App.csproj
+          -p:TargetFramework=net10.0-windows10.0.19041.0
+          -p:Configuration=Release
+          -p:RuntimeIdentifierOverride=win-x64
+          -p:SelfContained=true
+          -p:UseMonoRuntime=false
+          -p:WindowsAppSDKSelfContained=true
+
       - name: Build Windows application
-        run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-windows10.0.19041.0 --no-restore
+        run: >-
+          dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj
+          --configuration Release
+          --framework net10.0-windows10.0.19041.0
+          --no-restore
+          -p:RuntimeIdentifierOverride=win-x64
+          -p:SelfContained=true
+          -p:UseMonoRuntime=false
+          -p:WindowsAppSDKSelfContained=true
 
       - name: Publish Windows application
         run: >-
           dotnet publish CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
           --framework net10.0-windows10.0.19041.0
+          --no-restore
           -p:RuntimeIdentifierOverride=win-x64
-          -p:WindowsPackageType=None
           -p:SelfContained=true
+          -p:UseMonoRuntime=false
+          -p:WindowsPackageType=None
           -p:WindowsAppSDKSelfContained=true
           --output ./artifacts/Windows
 
