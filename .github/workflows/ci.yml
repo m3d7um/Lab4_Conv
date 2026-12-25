@@ -38,16 +38,18 @@ jobs:
           dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
           --framework net10.0-windows10.0.19041.0
-          --runtime win-x64
+          --no-restore
+          -p:UseMonoRuntime=false
 
       - name: Publish Windows application
-        run: >
+        run: >-
           dotnet publish CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
           --framework net10.0-windows10.0.19041.0
-          --runtime win-x64
-          --self-contained true
+          -p:RuntimeIdentifierOverride=win-x64
+          -p:UseMonoRuntime=false
           -p:WindowsPackageType=None
+          -p:SelfContained=true
           -p:WindowsAppSDKSelfContained=true
           --output ./artifacts/Windows
 
