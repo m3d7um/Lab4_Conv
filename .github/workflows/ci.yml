@@ -34,27 +34,22 @@ jobs:
         run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-android --no-restore
 
       - name: Build Windows application
-        run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release --framework net10.0-windows10.0.19041.0 --no-restore
+        run: >
+          dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj
+          --configuration Release
+          --framework net10.0-windows10.0.19041.0
+          --runtime win-x64
 
       - name: Publish Windows application
-        run: >-
+        run: >
           dotnet publish CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
           --framework net10.0-windows10.0.19041.0
-          -p:RuntimeIdentifierOverride=win-x64
-          -p:WindowsPackageType=None
-          -p:SelfContained=true
-          -p:WindowsAppSDKSelfContained=true
-          --output ./artifacts/Windows
-
-      - name: Publish API beside the application
-        run: >-
-          dotnet publish CurrencyConverter.Api/CurrencyConverter.Api.csproj
-          --configuration Release
           --runtime win-x64
           --self-contained true
-          -p:UseAppHost=true
-          --output ./artifacts/Windows/Api
+          -p:WindowsPackageType=None
+          -p:WindowsAppSDKSelfContained=true
+          --output ./artifacts/Windows
 
       - name: Add instructions and create archive
         shell: pwsh
