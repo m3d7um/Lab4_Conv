@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="CurrencyConverter.App.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PageBackground">#F4F6FA</Color>
+            <Color x:Key="PrimaryText">#172033</Color>
+            <Color x:Key="SecondaryText">#687386</Color>
+            <Color x:Key="Accent">#2457D6</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

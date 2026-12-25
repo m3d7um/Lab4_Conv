@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CurrencyConverter.App.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Конвертер валют"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,28" Spacing="18">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Конвертер валют"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryText}" />
+                <Label Text="Курсы Центрального банка России"
+                       FontSize="14"
+                       TextColor="{StaticResource SecondaryText}" />
+            </VerticalStackLayout>
+
+            <Border Padding="16"
+                    BackgroundColor="White"
+                    Stroke="#E3E8F0"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Дата курса"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryText}" />
+                    <DatePicker Date="{Binding SelectedDate, Mode=TwoWay}"
+                                MinimumDate="{Binding MinimumDate}"
+                                MaximumDate="{Binding MaximumDate}"
+                                Format="dd.MM.yyyy"
+                                TextColor="{StaticResource PrimaryText}"
+                                HorizontalOptions="Fill" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource Accent}"
+                                       HorizontalOptions="Start" />
+                    <Label Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           TextColor="{StaticResource SecondaryText}"
+                           LineBreakMode="WordWrap" />
+                    <Button Text="Обновить курсы"
+                            Command="{Binding LoadRatesCommand}"
+                            IsEnabled="{Binding CanRefreshRates}"
+                            BackgroundColor="{StaticResource Accent}"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="46" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16"
+                    BackgroundColor="White"
+                    Stroke="#E3E8F0"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Вы отдаёте"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryText}" />
+                    <Grid ColumnDefinitions="*,132" ColumnSpacing="10">
+                        <Picker Grid.Column="0"
+                                Title="Выберите валюту"
+                                ItemsSource="{Binding Currencies}"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                SelectedItem="{Binding FromCurrency, Mode=TwoWay}"
+                                TextColor="{StaticResource PrimaryText}"
+                                FontSize="13" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding AmountFrom, Mode=TwoWay}"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="End"
+                               FontSize="20"
+                               TextColor="{StaticResource PrimaryText}"
+                               Placeholder="0" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16"
+                    BackgroundColor="White"
+                    Stroke="#E3E8F0"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Вы получаете"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryText}" />
+                    <Grid ColumnDefinitions="*,132" ColumnSpacing="10">
+                        <Picker Grid.Column="0"
+                                Title="Выберите валюту"
+                                ItemsSource="{Binding Currencies}"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                SelectedItem="{Binding ToCurrency, Mode=TwoWay}"
+                                TextColor="{StaticResource PrimaryText}"
+                                FontSize="13" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding AmountTo, Mode=TwoWay}"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="End"
+                               FontSize="20"
+                               TextColor="{StaticResource PrimaryText}"
+                               Placeholder="0" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Курсы валют, API · cbr-xml-daily.ru"
+                   FontSize="11"
+                   TextDecorations="Underline"
+                   TextColor="{StaticResource Accent}"
+                   HorizontalTextAlignment="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSourceTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
